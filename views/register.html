@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+</head>
+<body>
+
+<h1>Cadastro de Usuário</h1>
+
+<form id="formCadastro">
+    <input type="text" id="usuario" placeholder="Usuário" required>
+    <input type="password" id="senha" placeholder="Senha" required>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+<script>
+document.getElementById('formCadastro').addEventListener('submit', async (e) => {
+
+    e.preventDefault()
+
+    const usuario = document.getElementById('usuario').value
+    const senha = document.getElementById('senha').value
+
+    const res = await fetch('/api/usuarios', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ usuario, senha })
+    })
+
+    const data = await res.json()
+
+    alert(data.mensagem || data.erro)
+
+    if (res.ok) {
+        window.location.href = '/views/login.html'
+    }
+})
+</script>
+
+</body>
+</html>
